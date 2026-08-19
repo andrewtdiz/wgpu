@@ -4946,6 +4946,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "wgpu-fragment-depth-benchmark"
+version = "30.0.0"
+dependencies = [
+ "env_logger",
+ "log",
+ "png",
+ "pollster",
+ "wgpu",
+]
+
+[[package]]
 name = "wgpu-fragment-depth-demo"
 version = "30.0.0"
 dependencies = [

@@ -1,0 +1,12 @@
+[package]
+name = "wgpu-fragment-depth-benchmark"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+env_logger.workspace = true
+log.workspace = true
+png.workspace = true
+pollster.workspace = true
+wgpu.workspace = true
