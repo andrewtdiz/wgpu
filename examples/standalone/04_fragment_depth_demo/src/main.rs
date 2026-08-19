@@ -164,10 +164,11 @@ async fn render(output_path: &PathBuf) -> Result<Evidence, Box<dyn Error>> {
             multiview_mask: None,
         });
         pass.set_pipeline(&pipeline);
-        // Back sphere first, then front sphere. GreaterEqual keeps the larger
-        // analytic depth in the overlap.
-        pass.draw(0..6, 0..1);
+        // Front sphere first, then back sphere. GreaterEqual must keep the
+        // larger analytic depth in the overlap, so orange must still win even
+        // though blue is rasterized later.
         pass.draw(0..6, 1..2);
+        pass.draw(0..6, 0..1);
     }
     encoder.copy_texture_to_buffer(
         wgpu::TexelCopyTextureInfo {
@@ -245,7 +246,7 @@ device_type: {:?}\n\
 wgsl_language_features: {:?}\n\
 pipeline: created successfully\n\
 depth_attachment: Depth32Float, compare GreaterEqual, clear 0.0\n\
-draw_order: back sphere (depth 0.64..0.78), front sphere (depth 0.82..0.96)\n\
+draw_order: front/orange first (depth 0.82..0.96), back/blue second (depth 0.64..0.78)\n\
 probe back-only (150,240): {:?} ({})\n\
 probe overlap (330,220): {:?} ({})\n\
 probe background (40,40): {:?} ({})\n\
