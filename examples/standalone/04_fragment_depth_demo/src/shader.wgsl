@@ -43,8 +43,9 @@ fn fs_main(input: VertexOutput) -> FragmentOutput {
         discard;
     }
 
-    // The default raster depth is 0.5. Both analytic depths are greater than
-    // that value, satisfying the conservative `greater` contract.
+    // Clip-space z = 0.0 and w = 1.0 produce a raster depth of 0.0. Both
+    // analytic depths are greater than that value, satisfying the conservative
+    // `greater` contract.
     let sphere_surface = sqrt(max(0.0, 1.0 - radius_squared));
     let back = input.instance == 0u;
     let base_depth = select(0.82, 0.64, back);
